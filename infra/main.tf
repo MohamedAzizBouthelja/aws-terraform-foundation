@@ -38,3 +38,14 @@ module "network" {
 output "vpc_id" {
   value = module.network.vpc_id
 }
+
+module "compute" {
+  source            = "./modules/compute"
+  name              = "foundation"
+  vpc_id            = module.network.vpc_id
+  public_subnet_ids = module.network.public_subnet_ids
+}
+
+output "alb_url" {
+  value = "http://${module.compute.alb_dns_name}"
+}
