@@ -46,6 +46,7 @@ The test records baseline and post-recovery HTTP latency, samples availability w
 ```sh
 python3 scripts/resilience_test.py \
   --url "$(terraform output -raw app_url)" \
+  --region "$(terraform output -raw aws_region)" \
   --autoscaling-group "$(terraform output -raw autoscaling_group_name)" \
   --target-group-arn "$(terraform output -raw target_group_arn)"
 ```
