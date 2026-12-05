@@ -106,6 +106,8 @@ resource "aws_lb" "main" {
   security_groups    = [aws_security_group.alb.id]
   subnets            = aws_subnet.public[*].id
 
+  depends_on = [aws_route_table_association.public]
+
   tags = {
     Name = "${var.name_prefix}-alb"
   }
